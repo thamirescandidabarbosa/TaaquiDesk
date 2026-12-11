@@ -239,6 +239,13 @@ jobs:
         with:
           version: ${{ env.LLVM_VERSION }}
 
+      - name: Install unzip required by Flutter setup
+        shell: pwsh
+        run: |
+          choco install unzip --yes --no-progress
+          "$env:ChocolateyInstall\bin" >> $env:GITHUB_PATH
+          Get-Command unzip.exe -ErrorAction Stop
+
       - name: Install flutter
         id: flutter
         # arm64 builds with FLUTTER_WINDOWS_ARM_VERSION (>=3.44); x64 stays on FLUTTER_VERSION.

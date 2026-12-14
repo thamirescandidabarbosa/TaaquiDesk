@@ -2517,6 +2517,11 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 
 pub fn load_custom_client() {
     *config::APP_NAME.write().unwrap() = "TaaquiDesk".to_owned();
+    {
+        let mut s = config::OVERWRITE_SETTINGS.write().unwrap();
+        s.insert("custom-rendezvous-server".to_owned(), "172.28.64.1".to_owned());
+        s.insert("key".to_owned(), "k7WMipD3ExmCRapvDHsGcX8OEAYZHcdbS3ol+mG7ukU=".to_owned());
+    }
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
